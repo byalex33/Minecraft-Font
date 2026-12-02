@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 — 2026-12-02
 
 ### Fixed
 - Blurry text (#3). Every glyph was half a font pixel off the grid and every advance was odd, so letters alternated on and off the pixel grid. Outlines now start at the origin and every advance is a whole number of pixels. Text is sharp at any font size that is a multiple of 9px.
