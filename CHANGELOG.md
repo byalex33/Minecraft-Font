@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- U+00AD soft hyphen, U+00FE þ and U+00FF ÿ in both weights. The font now covers every visible character from U+0020 to U+00FF.
+- The build now fails if any printable ASCII or Latin-1 character is missing.
+
 ## 1.1.0 — 2026-12-02
 
 ### Fixed
