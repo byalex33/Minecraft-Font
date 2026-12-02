@@ -11,8 +11,8 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
 
 FONTS = ["Minecraft", "Minecraft-Bold"]
-# Glyphs every build must contain (space, letters, digits, Latin-1 and the smiley).
-REQUIRED = [ord(c) for c in " AZaz09!?ÀýéÑß€☺"]
+# Glyphs every build must contain: all printable ASCII and Latin-1, plus the extras.
+REQUIRED = [*range(0x20, 0x7F), *range(0xA0, 0x100), *(ord(c) for c in "€☺☻♥")]
 # One font pixel is 2 units (the em is 18 units = 9 pixels).
 PIXEL = 2
 # Glyphs that are not pixel art and need not sit on the grid.
