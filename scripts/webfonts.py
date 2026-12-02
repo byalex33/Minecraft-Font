@@ -7,11 +7,33 @@ import shutil
 import sys
 from pathlib import Path
 
+from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
 
 FONTS = ["Minecraft", "Minecraft-Bold"]
 # Glyphs every build must contain (space, letters, digits, Latin-1 and the smiley).
 REQUIRED = [ord(c) for c in " AZaz09!?ÀýéÑß€☺"]
+# One font pixel is 2 units (the em is 18 units = 9 pixels).
+PIXEL = 2
+# Glyphs that are not pixel art and need not sit on the grid.
+IGNORE_GRID = {".notdef", ".null", "nonmarkingreturn"}
+
+
+def check_grid(path: Path, font: TTFont) -> None:
+    """Every point and advance must sit on the pixel grid, or text renders blurry."""
+    glyphs = font.getGlyphSet()
+    bad = []
+    for name in font.getGlyphOrder():
+        if name in IGNORE_GRID:
+            continue
+        advance, _ = font["hmtx"][name]
+        pen = RecordingPen()
+        glyphs[name].draw(pen)
+        points = [pt for _, pts in pen.value for pt in pts]
+        if advance % PIXEL or any(x % PIXEL or y % PIXEL for x, y in points):
+            bad.append(name)
+    if bad:
+        raise SystemExit(f"{path}: glyphs off the {PIXEL}-unit pixel grid: {bad}")
 
 
 def check(path: Path) -> None:
@@ -20,6 +42,7 @@ def check(path: Path) -> None:
     missing = [hex(cp) for cp in REQUIRED if cp not in cmap]
     if missing:
         raise SystemExit(f"{path}: missing glyphs {missing}")
+    check_grid(path, font)
     family = font["name"].getDebugName(1)
     version = font["name"].getDebugName(5)
     print(f"ok  {path}  family={family!r}  {version}  glyphs={len(font.getGlyphOrder())}")
