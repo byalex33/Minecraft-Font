@@ -1,5 +1,7 @@
 # Minecraft Font
 
+> **Maintained fork.** The original project by [Idrees Hassan](https://github.com/IdreesInc/Minecraft-Font) is archived. This fork keeps the font going: automated builds, web font formats and fixes. Issues and pull requests are welcome here.
+
 ***Notice: This project is not affiliated with Minecraft or Mojang in any way and is exclusively a fan project. This font emulates the typeface of the font used in the Minecraft UI, but it does not include any assets or font files from the original game.***
 
 ## About this font
@@ -20,11 +22,24 @@ If you like this font but think that it would look better monospaced and with un
 
 ### Windows
 
-Download the most recent `Minecraft.otf` and `Minecraft-Bold.otf` files from the [Releases](https://github.com/IdreesInc/Minecraft-Font/releases) page. Right click on the downloaded font files and select **Install**. You might need administrative access to install fonts, depending on your machine.
+Download the most recent `Minecraft.otf` and `Minecraft-Bold.otf` files from the [Releases](https://github.com/byalex33/Minecraft-Font/releases) page. Right click on the downloaded font files and select **Install**. You might need administrative access to install fonts, depending on your machine.
 
 ### Mac
 
-Download the most recent `Minecraft.otf` and `Minecraft-Bold.otf` files from the [Releases](https://github.com/IdreesInc/Minecraft-Font/releases) page. Double click on the downloaded font files and select **Install Font** in the window that appears. More help available [here](https://support.apple.com/en-us/HT201749).
+Download the most recent `Minecraft.otf` and `Minecraft-Bold.otf` files from the [Releases](https://github.com/byalex33/Minecraft-Font/releases) page. Double click on the downloaded font files and select **Install Font** in the window that appears. More help available [here](https://support.apple.com/en-us/HT201749).
+
+## Use on the web
+
+Each release has a `minecraft-font-web.zip` with `.woff2` and `.woff` files and a ready-made `minecraft.css`. Put the files on your site, link the CSS, then:
+
+```css
+body {
+  font-family: "Minecraft", monospace;
+  font-size: 18px; /* one pixel of the font is 1/9 em, so use multiples of 9px for sharp edges */
+}
+```
+
+Weight 400 is the regular font and weight 700 is the bold font.
 
 ## How to use
 
@@ -43,3 +58,21 @@ Each of these glyphs had to be copied over by hand as well as their bold equival
 ### Is there a monospaced version?
 
 Absolutely, check out [Minecraft Mono](https://github.com/IdreesInc/Minecraft-Mono) for a monospaced version with updated glyphs and ligatures.
+
+## Building from source
+
+The sources are the FontForge files in `fontforge/`. To build every format into `dist/`:
+
+```bash
+brew install fontforge        # or: sudo apt install fontforge python3-fontforge
+pip install -r requirements.txt
+./build.sh
+```
+
+`dist/otf`, `dist/ttf` and `dist/web` (WOFF, WOFF2 and CSS) are created. Set `FONT_VERSION` to stamp a version into the files.
+
+GitHub Actions runs the same build on every push and pull request. Pushing a tag like `v1.1.0` publishes a GitHub Release with all the files.
+
+## License
+
+SIL Open Font License 1.1 — see [LICENSE](LICENSE). Original font © 2022 Idrees Hassan.

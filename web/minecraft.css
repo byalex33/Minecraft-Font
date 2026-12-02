@@ -1,0 +1,24 @@
+/*
+ * Minecraft Font — @font-face rules for self-hosting.
+ * Put this file next to the .woff2/.woff files and link it, then use:
+ *   font-family: "Minecraft", monospace;
+ *
+ * One pixel of the font is 1/9 em. For sharp edges, use a font-size that is
+ * a multiple of 9px (9px, 18px, 27px, 36px ...).
+ */
+
+@font-face {
+  font-family: "Minecraft";
+  src: url("Minecraft.woff2") format("woff2"), url("Minecraft.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Minecraft";
+  src: url("Minecraft-Bold.woff2") format("woff2"), url("Minecraft-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
