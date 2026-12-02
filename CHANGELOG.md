@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 — 2026-12-02
 
 ### Added
 - U+00AD soft hyphen, U+00FE þ and U+00FF ÿ in both weights. The font now covers every visible character from U+0020 to U+00FF.
